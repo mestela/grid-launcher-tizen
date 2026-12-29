@@ -1,9 +1,11 @@
 import os
 import struct
+import sys
 import zipfile
 import zlib
 
-DIR = "/Users/mattestela/.gemini/antigravity/scratch/grid-launcher-tizen"
+DIR = os.path.dirname(os.path.abspath(__file__))
+PUBLIC_MODE = "--public" in sys.argv
 OUT = os.path.join(DIR, "GridLauncher.wgt")
 
 
@@ -46,15 +48,20 @@ def make_grid_icon_png(path, size=256):
 
 make_grid_icon_png(os.path.join(DIR, "icon.png"))
 
+base_files = ("config.xml", "index.html", "style.css", "app.js", "icon.png", "keepawake.mp4")
+if not PUBLIC_MODE:
+    base_files = base_files + ("config.local.js",)
+
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zf:
-    for fn in ("config.xml", "index.html", "style.css", "config.local.js", "app.js", "icon.png", "keepawake.mp4"):
+    for fn in base_files:
         p = os.path.join(DIR, fn)
         if os.path.exists(p):
             zf.write(p, fn)
-    tiles_dir = os.path.join(DIR, "tiles")
-    if os.path.isdir(tiles_dir):
-        for fn in sorted(os.listdir(tiles_dir)):
-            if fn.endswith(".png"):
-                zf.write(os.path.join(tiles_dir, fn), os.path.join("tiles", fn))
+    if not PUBLIC_MODE:
+        tiles_dir = os.path.join(DIR, "tiles")
+        if os.path.isdir(tiles_dir):
+            for fn in sorted(os.listdir(tiles_dir)):
+                if fn.endswith(".png"):
+                    zf.write(os.path.join(tiles_dir, fn), os.path.join("tiles", fn))
 
-print("Built:", OUT, os.path.getsize(OUT), "bytes")
+print("Built:", OUT, os.path.getsize(OUT), "bytes", "(public)" if PUBLIC_MODE else "(local)")
