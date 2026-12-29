@@ -1111,12 +1111,6 @@
             }
         } catch (e) {}
         try {
-            if (window.tizen && window.tizen.power) {
-                if (enabled) window.tizen.power.release("SCREEN");
-                else window.tizen.power.request("SCREEN", "SCREEN_NORMAL");
-            }
-        } catch (e) {}
-        try {
             if (ssKeepAwake) {
                 if (enabled) {
                     ssKeepAwake.pause();

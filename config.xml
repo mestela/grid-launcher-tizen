@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://gridlaunch.local/home" version="1.0.10" viewmodes="maximized">
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://gridlaunch.local/home" version="1.0.11" viewmodes="maximized">
     <tizen:application id="GridLaunch.Home" package="GridLaunch" required_version="2.4"/>
     <tizen:profile name="tv"/>
 
@@ -19,12 +19,8 @@
 
     <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
     <tizen:privilege name="http://tizen.org/privilege/application.info"/>
-    <tizen:privilege name="http://tizen.org/privilege/packagemanager.info"/>
     <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
-    <tizen:privilege name="http://tizen.org/privilege/tv.window"/>
     <tizen:privilege name="http://tizen.org/privilege/internet"/>
-    <tizen:privilege name="http://tizen.org/privilege/power"/>
-    <tizen:privilege name="http://developer.samsung.com/privilege/productinfo"/>
 
     <tizen:setting screen-orientation="landscape"
                    context-menu="disable"

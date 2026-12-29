@@ -38,9 +38,9 @@ python3 build_wgt.py
 This generates `icon.png` and packs `GridLauncher.wgt`.
 
 ### 3. Sideload to Your Samsung TV
-Using [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung) (CLI or desktop app) with Developer Mode enabled on your TV:
+Using [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung) (CLI or desktop app) with Developer Mode enabled on your TV (works with a standard Public certificate):
 ```bash
-apps2samsung-cli install GridLauncher.wgt --partner --tv <TV_IP> --launch
+apps2samsung-cli install GridLauncher.wgt --tv <TV_IP> --launch
 ```
 
 ### 4. Optional: Take Over the Home Button with Vetro
