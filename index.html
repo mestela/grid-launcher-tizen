@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>Grid Launcher</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="$WEBAPIS/webapis/webapis.js"></script>
+</head>
+<body>
+    <main id="viewport">
+        <div id="appArea" class="app-area">
+            <div id="appGrid" class="app-grid"></div>
+        </div>
+        <div id="bottomRow" class="bottom-row"></div>
+    </main>
+
+    <div id="screensaver" class="screensaver hidden">
+        <video id="ssKeepAwake" class="ss-keepawake" loop muted playsinline preload="none"></video>
+        <canvas id="ssCanvasA" class="ss-img" width="1920" height="1080"></canvas>
+        <canvas id="ssCanvasB" class="ss-img" width="1920" height="1080"></canvas>
+    </div>
+
+    <div id="moveBanner" class="banner hidden">Move mode: arrows to move, OK to drop, Back to cancel</div>
+    <div id="toast" class="toast hidden"></div>
+
+    <div id="modalBackdrop" class="modal-backdrop hidden">
+        <div id="modal" class="modal">
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <div id="modalList" class="modal-list"></div>
+            <div id="modalHint" class="modal-hint">OK: Select · ◀ ▶: Adjust · Back: Close</div>
+        </div>
+    </div>
+
+    <script src="config.local.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

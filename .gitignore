@@ -1,0 +1,12 @@
+# Personal overrides & build outputs
+config.local.js
+GridLauncher.wgt
+icon.png
+
+# Third-party brand logo overrides (keep tiles/README.md tracked)
+tiles/*.png
+
+# OS / Python junk
+.DS_Store
+__pycache__/
+*.pyc
